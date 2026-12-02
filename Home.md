@@ -43,13 +43,12 @@ Simulation cannot answer the legal and business questions directly. It can, howe
 
 ## Team
 
-| Name | Research topic this semester |
-|---|---|
-| Connor | Why this matters, and next steps with The Hartford |
-| Keaden | Autonomous vehicles today: SAE levels, deployments, safety data |
-| Henry | How AVs change insurance: liability, regulation, pricing |
-| Jo | SUMO: what it is and how it measures safety |
-| Nomar | SUMO use cases for insurance research |
+Connor · Keaden · Henry · Jo · Nomar
+
+Our team works collaboratively rather than splitting into fixed roles. Every member contributed to both halves of the project:
+
+- **Technical work:** setting up and running SUMO, building the downtown Hartford scenario, configuring the human and AV driver models, and analyzing simulation results.
+- **Insurance research:** how autonomous vehicles work today (SAE levels, deployments, safety data), how they change liability and regulation, and how simulation could support The Hartford's pricing and product decisions.
 
 **Sponsor:** The Hartford
 **Course:** CSE 4939W, University of Connecticut
