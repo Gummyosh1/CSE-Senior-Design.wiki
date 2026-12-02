@@ -40,6 +40,7 @@ Simulation cannot answer the legal and business questions directly. It can, howe
 | [Running and Analyzing Simulations](Running-and-Analyzing-Simulations) | Running from the command line, the output files, and how to compare humans and AVs |
 | [Results](Results) | What our runs show so far, and how much weight to put on it |
 | [Roadmap](Roadmap) | Planned work for next semester, including real Connecticut traffic counts and AV lanes |
+| [What We Learned](What-We-Learned) | What we learned about SUMO, driver models, safety measures, statistics and AV insurance, with the tutorials and papers we used |
 
 ## Team
 
