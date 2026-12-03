@@ -49,7 +49,7 @@ The 1,024 trips in `osm.passenger.trips.xml` were generated with SUMO's `randomT
 | `--trip-attributes` | `departLane="best"` | Each vehicle starts in the lane that suits its route. |
 | `--seed` | 42 | Fixes the random generator so the same trips are produced every time. |
 
-Each trip gives only a start road and an end road. SUMO computes the fastest route when the vehicle departs. Because the configuration enables **rerouting**, vehicles also recompute their route every 10 seconds based on recent travel times, so traffic spreads away from congested streets the way real drivers would.
+Each trip gives only a start road and an end road. SUMO computes the fastest route when the vehicle departs. The configuration's **rerouting** settings make SUMO update its estimate of each road's travel time every 10 seconds, averaged over the last 3 minutes. Vehicles therefore choose routes based on current conditions rather than empty-road speeds, so later traffic avoids streets that have become congested. Vehicles do not change route once they are on their way.
 
 ### Limitations
 

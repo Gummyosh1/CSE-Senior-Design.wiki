@@ -36,6 +36,7 @@ Simulation cannot answer the legal and business questions directly. It can, howe
 |---|---|
 | [Getting Started](Getting-Started) | Installing SUMO on macOS or Windows, running the scenario, and fixing common setup errors |
 | [Repository Structure](Repository-Structure) | What every file in the repository is for, and which files are generated |
+| [Architecture and Technical Stack](Architecture-and-Technical-Stack) | The tools the project is built on, how they connect, the user interface, and a reference for every module and function |
 | [Simulation Scenario](Simulation-Scenario) | How the road network, traffic demand, and human and AV driver models are built |
 | [Running and Analyzing Simulations](Running-and-Analyzing-Simulations) | Running from the command line, the output files, and how to compare humans and AVs |
 | [Results](Results) | What our runs show so far, and how much weight to put on it |

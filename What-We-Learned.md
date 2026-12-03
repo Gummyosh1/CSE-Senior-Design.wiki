@@ -145,7 +145,7 @@ A simulation produces thousands of numbers. Turning them into a defensible claim
 
 ### How we learned it
 
-We used small Python scripts to read the output files (now on the [Running and Analyzing Simulations](Running-and-Analyzing-Simulations) page), and used the SciPy documentation to choose and run the statistical tests. We checked our numbers against SUMO's own summary files.
+We wrote Python tools to read the output files (now in the repository's `tools/` folder and documented in [Architecture and Technical Stack](Architecture-and-Technical-Stack)), and used the SciPy documentation to choose and run the statistical tests. We checked our numbers against SUMO's own summary files.
 
 ### Resources
 

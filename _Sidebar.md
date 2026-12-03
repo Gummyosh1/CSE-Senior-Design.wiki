@@ -6,6 +6,7 @@
 - [Running and Analyzing Simulations](Running-and-Analyzing-Simulations)
 
 **How it works**
+- [Architecture and Technical Stack](Architecture-and-Technical-Stack)
 - [Simulation Scenario](Simulation-Scenario)
 
 **Findings and plans**

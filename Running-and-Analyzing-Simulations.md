@@ -85,42 +85,13 @@ The lane ID (`1301642767#3_0`) is an OSM road ID, plus a segment number after `#
 
 ## Comparing human drivers and AVs
 
-The script below prints average trip results for each vehicle type and counts the safety warnings for each type. It uses only the Python standard library. Save it as `compare_types.py` in `downtown-hartford/`.
+`tools/compare_types.py` prints average trip results for each vehicle type and counts the safety warnings for each type. It uses only the Python standard library. Run it from `downtown-hartford/` after a run saved with `--log run.log`:
 
-```python
-"""Compare human-driven and AV trips from one SUMO run.
-
-Usage (from downtown-hartford/):
-    python3 compare_types.py tripinfos.xml osm.passenger.trips.xml run.log
-"""
-import re
-import sys
-import statistics
-import xml.etree.ElementTree as ET
-from collections import Counter
-
-tripinfo_file, trips_file, log_file = sys.argv[1:4]
-
-# 1. Per-trip results, grouped by vehicle type
-groups = {}
-for trip in ET.parse(tripinfo_file).getroot().iter("tripinfo"):
-    groups.setdefault(trip.get("vType"), []).append(trip.attrib)
-
-metrics = ["duration", "waitingTime", "timeLoss", "routeLength"]
-print(f"{'type':<20}{'trips':>7}" + "".join(f"{m:>13}" for m in metrics))
-for vtype, trips in sorted(groups.items()):
-    means = [statistics.mean(float(t[m]) for t in trips) for m in metrics]
-    print(f"{vtype:<20}{len(trips):>7}" + "".join(f"{v:>13.1f}" for v in means))
-
-# 2. Safety warnings from the console log, attributed to vehicle types
-vtype_of = {t.get("id"): t.get("type")
-            for t in ET.parse(trips_file).getroot().iter("trip")}
-log = open(log_file).read()
-for event in ["emergency braking", "emergency stop"]:
-    ids = re.findall(rf"Vehicle '([^']+)' performs {event}", log)
-    counts = Counter(vtype_of.get(i, "unknown") for i in ids)
-    print(f"{event}: {len(ids)} events {dict(counts)}")
+```bash
+python3 ../tools/compare_types.py tripinfos.xml osm.passenger.trips.xml run.log
 ```
+
+Its functions are documented in [Architecture and Technical Stack](Architecture-and-Technical-Stack#toolscompare_typespy).
 
 Output for the December 1, 2026 run:
 
@@ -142,41 +113,15 @@ Averages alone can mislead. Check these three things before claiming one group d
 
 ## Changing the share of AVs
 
-To study what happens as AVs become more common, create trip files with different AV shares. The script below keeps every trip the same and only changes which ones are AVs, so differences between runs come from the AV share alone. Save it as `set_av_share.py`:
-
-```python
-"""Re-assign human/AV types in a trip file to a chosen AV share.
-
-Usage (from downtown-hartford/):
-    python3 set_av_share.py osm.passenger.trips.xml 0.50 trips_av50.xml
-"""
-import random
-import sys
-import xml.etree.ElementTree as ET
-
-src, share, dst = sys.argv[1], float(sys.argv[2]), sys.argv[3]
-tree = ET.parse(src)
-trips = list(tree.getroot().iter("trip"))
-
-random.seed(42)                      # same seed as the original split
-n_av = round(share * len(trips))
-av_ids = {t.get("id") for t in random.sample(trips, n_av)}
-for t in trips:
-    t.set("type", "autonomous_vehicle" if t.get("id") in av_ids else "human_vehicle")
-
-tree.write(dst, encoding="UTF-8", xml_declaration=True)
-print(f"{n_av} of {len(trips)} trips are now AVs -> {dst}")
-```
-
-Then run with the new file and separate outputs:
+To study what happens as AVs become more common, create trip files with different AV shares. `tools/set_av_share.py` keeps every trip the same and only changes which ones are AVs, so differences between runs come from the AV share alone. It uses a fixed random seed (42), so the same share always selects the same trips.
 
 ```bash
-python3 set_av_share.py osm.passenger.trips.xml 0.50 trips_av50.xml
+python3 ../tools/set_av_share.py osm.passenger.trips.xml 0.50 trips_av50.xml
 sumo -c osm.sumocfg -r trips_av50.xml \
      --tripinfo-output tripinfos_av50.xml --statistic-output stats_av50.xml --log run_av50.log
 ```
 
-This script does not reproduce the exact original 75%/25% assignment. That assignment was made by a script that isn't in the repository yet.
+The script does not reproduce the exact original 75%/25% assignment, which was made before the script existed. Its functions are documented in [Architecture and Technical Stack](Architecture-and-Technical-Stack#toolsset_av_sharepy).
 
 ## Measuring near-misses directly
 
